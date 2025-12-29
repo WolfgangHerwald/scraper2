@@ -1,0 +1,219 @@
+{
+  "name": "First Pass Outreach Scraping",
+  "description": "Local Upstate SC + International Schools + National wealthy enclaves. K-12/International/College/Co-ops/Tutors. Seeds bias toward staff/faculty/contact pages.",
+
+  "defaults": {
+    "service_tier": "flex",
+    "model_query_gen": "gpt-5.2",
+    "model_relevance": "gpt-5.1",
+    "model_extraction": "gpt-5-mini"
+  },
+
+  "jobs": [
+    // {
+    //   "name": "upstate_sc_k12",
+    //   "type": "k12",
+    //   "phase": "phase1",
+    //   "regions": [
+    //     {
+    //       "location": "Greenville, SC",
+    //       "seed_terms": ["staff directory", "faculty directory", "math department", "science department", "contact"],
+    //       "num_schools": 15
+    //     },
+    //     {
+    //       "location": "Simpsonville, SC",
+    //       "seed_terms": ["staff directory", "faculty", "math department", "contact"],
+    //       "num_schools": 10
+    //     },
+    //     {
+    //       "location": "Greer, SC",
+    //       "seed_terms": ["staff directory", "faculty", "science department", "contact"],
+    //       "num_schools": 10
+    //     },
+    //     {
+    //       "location": "Mauldin, SC",
+    //       "seed_terms": ["staff directory", "faculty", "contact"],
+    //       "num_schools": 8
+    //     },
+    //     {
+    //       "location": "Fountain Inn, SC",
+    //       "seed_terms": ["staff directory", "faculty", "contact"],
+    //       "num_schools": 8
+    //     },
+    //     {
+    //       "location": "Spartanburg, SC",
+    //       "seed_terms": ["staff directory", "faculty directory", "math department", "science department", "contact"],
+    //       "num_schools": 12
+    //     },
+    //     {
+    //       "location": "Anderson, SC",
+    //       "seed_terms": ["staff directory", "faculty", "contact"],
+    //       "num_schools": 8
+    //     }
+    //   ],
+    //   "default_seed_terms": ["staff directory", "faculty directory", "math department", "science department", "contact"],
+    //   "default_num_schools": 10,
+    //   "service_tier": "flex"
+    // },
+
+    // {
+    //   "name": "upstate_sc_colleges",
+    //   "type": "college",
+    //   "phase": "phase1",
+    //   "regions": [
+    //     {
+    //       "location": "Greenville, SC",
+    //       "seed_terms": ["CS faculty directory", "math faculty directory", "statistics faculty", "department people page", "contact"],
+    //       "num_schools": 8
+    //     },
+    //     {
+    //       "location": "Spartanburg, SC",
+    //       "seed_terms": ["computer science faculty", "mathematics faculty", "department people page", "contact"],
+    //       "num_schools": 6
+    //     },
+    //     {
+    //       "location": "Anderson, SC",
+    //       "seed_terms": ["computer science faculty", "mathematics faculty", "department directory", "contact"],
+    //       "num_schools": 5
+    //     }
+    //   ],
+    //   "default_seed_terms": ["data science faculty", "statistics faculty", "computer science faculty", "math faculty", "department people page", "contact"],
+    //   "default_num_schools": 6
+    // },
+
+    // {
+    //   "name": "upstate_sc_coops",
+    //   "type": "coop",
+    //   "phase": "phase1",
+    //   "regions": [
+    //     { "location": "Greenville, SC", "seed_terms": ["homeschool co-op contact", "homeschool tutorial contact", "learning center contact", "classes", "director email"], "num_queries": 12 },
+    //     { "location": "Simpsonville, SC", "seed_terms": ["homeschool co-op contact", "tutorial contact", "classes", "director email"], "num_queries": 10 },
+    //     { "location": "Greer, SC", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 10 },
+    //     { "location": "Mauldin, SC", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 8 },
+    //     { "location": "Fountain Inn, SC", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 8 },
+    //     { "location": "Spartanburg, SC", "seed_terms": ["homeschool co-op contact", "homeschool tutorial contact", "classes", "director email"], "num_queries": 10 },
+    //     { "location": "Anderson, SC", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 8 }
+    //   ],
+    //   "default_seed_terms": ["homeschool co-op contact", "homeschool tutorial contact", "learning center contact", "classes", "director email"],
+    //   "default_num_queries": 10
+    // },
+
+    // {
+    //   "name": "intl_schools_priority",
+    //   "type": "international",
+    //   "phase": "phase1",
+    //   "regions": [
+    //     {
+    //       "location": "The Hague, Netherlands",
+    //       "seed_terms": ["international school staff directory", "faculty directory", "IB coordinator", "math department", "contact"],
+    //       "num_schools": 10
+    //     },
+    //     {
+    //       "location": "Luxembourg City, Luxembourg",
+    //       "seed_terms": ["international school staff directory", "faculty directory", "IB coordinator", "contact"],
+    //       "num_schools": 10
+    //     },
+    //     {
+    //       "location": "Lausanne, Switzerland",
+    //       "seed_terms": ["international school faculty", "staff directory", "IB", "contact"],
+    //       "num_schools": 10
+    //     },
+    //     {
+    //       "location": "Baku, Azerbaijan",
+    //       "seed_terms": ["international school staff", "faculty directory", "contact"],
+    //       "num_schools": 8
+    //     },
+    //     {
+    //       "location": "Doha, Qatar",
+    //       "seed_terms": ["international school staff directory", "faculty directory", "IB coordinator", "contact"],
+    //       "num_schools": 12
+    //     },
+    //     {
+    //       "location": "Abu Dhabi, UAE",
+    //       "seed_terms": ["international school staff directory", "faculty directory", "IB coordinator", "contact"],
+    //       "num_schools": 12
+    //     }
+    //   ],
+    //   "default_seed_terms": ["international school staff directory", "faculty directory", "IB coordinator", "math department", "science department", "contact"],
+    //   "default_num_schools": 10,
+    //   "model_query_gen": "gpt-5.2"
+    // },
+
+    {
+      "name": "national_enclaves_k12",
+      "type": "k12",
+      "phase": "phase1",
+      "regions": [
+        { "location": "Mountain Brook, AL", "seed_terms": ["staff directory", "faculty directory", "math department", "contact"], "num_schools": 10 },
+        { "location": "Brentwood, TN", "seed_terms": ["staff directory", "faculty directory", "AP teacher email", "contact"], "num_schools": 10 },
+        { "location": "Franklin, TN", "seed_terms": ["staff directory", "faculty directory", "math department", "contact"], "num_schools": 10 },
+        { "location": "Novi, MI", "seed_terms": ["staff directory", "faculty directory", "STEM department", "contact"], "num_schools": 10 },
+        { "location": "Hudson, OH", "seed_terms": ["staff directory", "faculty", "contact"], "num_schools": 8 },
+        { "location": "New Albany, OH", "seed_terms": ["staff directory", "faculty directory", "math department", "contact"], "num_schools": 10 },
+        { "location": "Carmel, IN", "seed_terms": ["staff directory", "faculty directory", "science department", "contact"], "num_schools": 10 },
+        { "location": "Edina, MN", "seed_terms": ["staff directory", "faculty directory", "contact"], "num_schools": 8 },
+        { "location": "Minnetonka, MN", "seed_terms": ["staff directory", "faculty directory", "contact"], "num_schools": 8 },
+        { "location": "Orono, MN", "seed_terms": ["staff directory", "faculty", "contact"], "num_schools": 6 },
+        { "location": "Lake Forest, IL", "seed_terms": ["staff directory", "faculty directory", "contact"], "num_schools": 10 },
+        { "location": "Park City, UT", "seed_terms": ["staff directory", "faculty directory", "contact"], "num_schools": 8 },
+        { "location": "Cherry Hills Village, CO", "seed_terms": ["staff directory", "faculty directory", "math department", "contact"], "num_schools": 10 },
+        { "location": "Sun Valley, ID", "seed_terms": ["staff directory", "faculty", "contact"], "num_schools": 6 },
+        { "location": "Carmel, CA", "seed_terms": ["staff directory", "faculty directory", "contact"], "num_schools": 8 },
+        { "location": "Monterey, CA", "seed_terms": ["staff directory", "faculty directory", "science department", "contact"], "num_schools": 8 }
+      ],
+      "default_seed_terms": ["staff directory", "faculty directory", "math department", "science department", "contact"],
+      "default_num_schools": 8
+    },
+
+    {
+      "name": "national_enclaves_colleges",
+      "type": "college",
+      "phase": "phase1",
+      "regions": [
+        { "location": "Brentwood, TN", "seed_terms": ["computer science faculty", "math faculty", "department people page", "contact"], "num_schools": 4 },
+        { "location": "Franklin, TN", "seed_terms": ["computer science faculty", "statistics faculty", "department people page", "contact"], "num_schools": 4 },
+        { "location": "Lake Forest, IL", "seed_terms": ["data science faculty", "computer science faculty", "department directory", "contact"], "num_schools": 6 },
+        { "location": "Park City, UT", "seed_terms": ["computer science faculty", "mathematics faculty", "contact"], "num_schools": 4 },
+        { "location": "Cherry Hills Village, CO", "seed_terms": ["data science faculty", "statistics faculty", "department people page", "contact"], "num_schools": 6 },
+        { "location": "Monterey, CA", "seed_terms": ["computer science faculty", "statistics faculty", "department directory", "contact"], "num_schools": 6 }
+      ],
+      "default_seed_terms": ["data science faculty", "statistics faculty", "computer science faculty", "mathematics faculty", "department people page", "contact"],
+      "default_num_schools": 5
+    },
+
+    {
+      "name": "national_enclaves_tutors",
+      "type": "tutor",
+      "phase": "phase1",
+      "regions": [
+        { "location": "Brentwood, TN", "seed_terms": ["independent math tutor email", "SAT tutor contact", "chemistry tutor email"], "num_queries": 10 },
+        { "location": "Franklin, TN", "seed_terms": ["independent math tutor email", "physics tutor contact", "ACT tutor email"], "num_queries": 10 },
+        { "location": "Lake Forest, IL", "seed_terms": ["independent math tutor email", "SAT tutor contact"], "num_queries": 10 },
+        { "location": "Park City, UT", "seed_terms": ["independent math tutor email", "physics tutor contact"], "num_queries": 8 },
+        { "location": "Cherry Hills Village, CO", "seed_terms": ["independent math tutor email", "ACT tutor contact"], "num_queries": 10 },
+        { "location": "Carmel, IN", "seed_terms": ["independent math tutor email", "chemistry tutor contact"], "num_queries": 8 }
+      ],
+      "default_seed_terms": ["independent math tutor email", "independent physics tutor email", "SAT tutor contact"],
+      "default_num_queries": 10
+    },
+
+    {
+      "name": "national_enclaves_coops",
+      "type": "coop",
+      "phase": "phase1",
+      "regions": [
+        { "location": "Mountain Brook, AL", "seed_terms": ["homeschool co-op contact", "tutorial contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "Brentwood, TN", "seed_terms": ["homeschool co-op contact", "tutorial contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "Franklin, TN", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "New Albany, OH", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "Carmel, IN", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "Edina, MN", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "Lake Forest, IL", "seed_terms": ["homeschool co-op contact", "tutorial contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "Park City, UT", "seed_terms": ["homeschool co-op contact", "classes", "director email"], "num_queries": 10 },
+        { "location": "Cherry Hills Village, CO", "seed_terms": ["homeschool co-op contact", "tutorial contact", "classes", "director email"], "num_queries": 10 }
+      ],
+      "default_seed_terms": ["homeschool co-op contact", "homeschool tutorial contact", "learning center contact", "classes", "director email"],
+      "default_num_queries": 10
+    }
+  ]
+}

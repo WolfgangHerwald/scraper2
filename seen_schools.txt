@@ -1,0 +1,426 @@
+# Searched schools
+# One item per line. Delete lines to allow reprocessing.
+
+abu dhabi grammar school
+abu dhabi international school
+abu dhabi international school (adis)
+academy for math, engineering & science (ames)
+academy of holy angels
+ada school (baku)
+aiglon college (chesières)
+al raha international school
+al yasmina academy (aldar academies)
+all saints' day school (carmel)
+american community school of abu dhabi
+american community school of abu dhabi (acs abu dhabi)
+american preparatory academy - draper 3 (secondary)
+american school of doha (asd)
+american school of the hague
+american school of the hague (ash)
+amsterdam international community school (aics)
+anderson christian school
+anderson university (anderson, sc)
+anderson university (south carolina)
+archbishop hoban high school
+arrupe jesuit high school
+aspen heights british school
+azerbaijan international maarif schools (baku campus)
+baku international school
+baku oxford school
+baku turkish international school
+battle ground academy
+battle ground academy (upper school)
+beacon academy
+belmont university
+belmont university (nashville, tn)
+benedictine high school
+benilde-st. margaret's school
+bessemer academy
+bethesda christian schools
+bethlehem academy (thompson's station, tn)
+big sur charter school
+birla public school, doha
+bishop chatard high school
+bishop hartley high school
+bishop machebeuf high school
+bishop watterson high school
+bob jones academy
+bob jones academy (greenville, sc)
+bob jones university (greenville, sc)
+brashier middle college charter high school
+brashier middle college charter high school (simpsonville, sc)
+brebeuf jesuit preparatory school
+breck school
+brentwood academy
+briarwood christian school
+brigham young university (byu)
+brighton college abu dhabi
+brillantmont international school
+british school in baku
+brother rice high school (bloomfield hills)
+cabrillo college
+california state university, monterey bay (csumb)
+calvary baptist school (spartanburg, sc)
+calvary christian school (greenville, sc)
+calvary christian school (greer)
+calvary christian school (taylors, sc)
+camperdown academy
+carmel catholic high school
+carmel mission school
+cathedral high school (indianapolis)
+ceiba college preparatory academy
+chartwell school
+chartwell school (seaside)
+charyl stockwell academy
+christ church episcopal school
+christ church episcopal school (greenville, sc)
+christ presbyterian academy
+christian heritage academy
+clemson university
+clemson university (clemson, sc)
+collège alpin beau soleil (villars-sur-ollon)
+collège champittet (pully/lausanne)
+colorado academy
+colorado high school charter
+colorado school of mines
+colorado state university
+columbia state community college – williamson campus (franklin, tn)
+columbus academy
+columbus school for girls
+compass international school doha
+converse university
+converse university (spartanburg, sc)
+covenant academy of minnesota
+covenant christian academy
+covenant christian high school (indianapolis)
+cranbrook kingswood upper school (cranbrook schools)
+cranleigh abu dhabi
+cristo rey columbus high school
+cristo rey jesuit high school twin cities
+currey ingram academy
+cuyahoga valley christian academy
+cyber academy of south carolina
+delasalle high school (minneapolis)
+delaware christian school
+delhi private school abu dhabi
+delhi public school, qatar (dps qatar)
+denver academy
+denver jewish day school
+depaul university (chicago, il)
+detroit catholic central high school
+deutsche internationale schule den haag
+deutsche internationale schule den haag (disdh)
+deutsche schule luxemburg – sekundarstufe i
+deutsche schule luxemburg – sekundarstufe ii
+doha british school (dbs)
+doha british school ain khaled
+doha college
+doha international school (dis)
+dsst: college view high school
+dunya school (dünya school)
+durham school for girls doha
+eagle ridge academy
+eagle ridge academy charter school
+eastside christian school (taylors, sc)
+elevate academy (twin falls, idaho)
+english school of luxembourg – secondary school
+english school of luxembourg – sixth form
+european school luxembourg i (kirchberg) – secondary
+european school luxembourg ii (mamer) – secondary
+european school the hague
+evangel classical christian school
+father ryan high school
+first presbyterian academy
+first presbyterian academy (greenville, sc)
+first presbyterian day school (anderson, sc)
+frankel jewish academy of metro detroit
+franklin christian academy
+franklin classical school
+franklin road academy
+franklin road christian school
+front range christian school (littleton, co)
+furman university
+furman university (greenville, sc)
+fusion academy lake forest
+gem prep online (idaho)
+gems american academy abu dhabi
+gems cambridge international school abu dhabi
+german international school doha (deutsche internationale schule doha)
+gilmour academy
+grace christian academy (franklin, tn)
+green charter school
+greenville christian school
+greenville christian school (greenville, sc)
+greenville classical academy (greenville, sc)
+greenville school of math and science (greenville, sc)
+greenville technical charter high school
+greenville technical charter high school (greenville, sc)
+greenville technical college (greenville, sc)
+greenville technology charter high school (greenville, sc)
+greer middle college charter high school
+greer middle college charter high school (greer, sc)
+groves academy
+guerin catholic high school
+hampton park christian school (greenville, sc)
+harpeth hall school
+hartnell college
+harvest preparatory school
+hathaway brown school (upper school)
+haut-lac international bilingual school (st-légier-la chiésaz)
+hawken school (upper school)
+heritage christian academy (littleton, co)
+heritage christian school
+heritage christian school (indianapolis)
+high point academy
+high point academy (spartanburg, sc)
+highland park christian academy
+highlands latin school - greenville
+holy family catholic high school
+holy family catholic high school (victoria, mn)
+holy family cristo rey catholic high school
+huda school
+ida crown jewish academy
+idaho connections academy
+idaho connects online school (icos)
+idaho virtual academy (idva)
+illinois institute of technology (chicago, il)
+indian springs school
+institut le rosey (rolle)
+institut monte rosa (montreux)
+institut villa pierrefeu (montreux)
+international school delft
+international school dordrecht (isd)
+international school haarlem
+international school leiden
+international school michel lucius (luxembourg) – secondary
+international school of amsterdam (isa)
+international school of lausanne (isl)
+international school of london qatar (isl qatar)
+international school of luxembourg (isl) – middle school
+international school of luxembourg (isl) – upper school
+international school of minnesota
+international school of rotterdam (isr)
+international school of the hague
+international school of the hague (ish)
+international school rijnlands lyceum oegstgeest
+international school rijnlands lyceum sassenheim
+international school utrecht
+itineris early college high school
+jefferson christian academy
+john carroll catholic high school
+juan diego catholic high school
+judge memorial catholic high school
+junípero serra school (carmel)
+kaspi lyceum (baku)
+kent denver school
+king’s college doha
+kipp birmingham collegiate high school
+kipp columbus high school
+kipp denver collegiate high school
+kipp nashville collegiate high school
+la côte international school (aubonne)
+la garenne international school (villars-sur-ollon)
+lake forest academy
+lake forest college (lake forest, il)
+landau school (baku)
+langston charter middle school
+legacy early college
+legacy early college (greenville, sc)
+leysin american school in switzerland (las)
+libertas academy charter school
+lipscomb academy
+lipscomb university
+lipscomb university (nashville, tn)
+loyola academy
+loyola university chicago (chicago, il)
+lutheran high school of indianapolis
+lycée bonaparte (école française internationale de doha)
+lycée franco-qatari voltaire
+lycée français louis massignon (abu dhabi)
+lycée français vincent van gogh (the hague)
+lycée privé sainte-sophie (luxembourg)
+lycée théodore monod (french international school abu dhabi)
+lycée vauban, école et lycée français de luxembourg – collège (lower secondary)
+lycée vauban, école et lycée français de luxembourg – lycée (upper secondary)
+magic valley christian school (twin falls, idaho)
+marburn academy
+marian high school (bloomfield hills)
+mercy high school (farmington hills)
+merryland international school
+metro schools college prep academy
+metropolitan state university of denver
+michigan islamic academy
+middle tennessee state university
+middle tennessee state university (murfreesboro, tn)
+middlebury institute of international studies at monterey (miis)
+minnehaha academy
+minnehaha academy (upper school)
+monte vista christian school
+monterey bay academy
+monterey peninsula college (mpc)
+montgomery bell academy
+mount zion christian school (spartanburg, sc)
+mountain heights academy
+mountain view preparatory school
+mullen high school
+naval postgraduate school (nps)
+new hope academy (franklin, tn)
+newton international school (the lagoon campus)
+nord anglia international school abu dhabi
+nord anglia international school rotterdam
+north greenville university (tigerville, sc)
+north shore country day school
+northwestern university (evanston, il)
+notre dame college prep
+notre dame high school (salinas)
+novi oaks charter academy
+nyon junior academy (nja)
+oak mountain academy
+oakbrook preparatory school
+oakbrook preparatory school (spartanburg, sc)
+oconee christian academy
+orchard lake st. mary's preparatory
+our lady of the elms high school
+pacific collegiate school
+padua franciscan high school
+palma school
+palmetto christian academy
+park house english school (phes)
+park tudor school
+phoenix charter academy
+pickens county performing arts charter school (liberty, sc)
+presbyterian college (clinton, sc)
+prince of peace catholic school
+providence academy
+providence academy (plymouth, mn)
+providence cristo rey high school
+providence hall high school
+qatar academy doha (qad)
+qatar international school (qis)
+raha international school (abu dhabi)
+regina dominican high school
+regis jesuit high school
+regis university
+repton school abu dhabi
+rijnlands lyceum wassenaar - international department
+rochelle zell jewish high school
+roncalli high school (indianapolis)
+rotterdam international secondary school (riss)
+rowland hall (upper school)
+sabis international school – abu dhabi
+sabis sun international school (baku)
+sage school (hailey, idaho)
+saint viator high school
+salt lake community college (slcc)
+santa catalina school
+sek international school qatar
+shannon forest christian school
+shannon forest christian school (greenville, sc)
+south carolina connections academy
+southdale christian academy
+southfield christian school
+southside christian school
+southside christian school (simpsonville, sc)
+spartanburg adventist academy (spartanburg, sc)
+spartanburg christian academy
+spartanburg day school
+spartanburg day school (spartanburg, sc)
+spartanburg methodist college (smc)
+spartanburg preparatory school
+spring valley school
+st george’s international school luxembourg – lower secondary (key stage 3)
+st george’s international school luxembourg – senior school
+st. anthony of padua catholic school
+st. catherine of siena academy
+st. cecilia academy
+st. charles preparatory school
+st. francis desales high school
+st. george's international school, montreux
+st. john's international school (the hague)
+st. joseph's catholic school
+st. joseph's catholic school (anderson, sc)
+st. joseph's catholic school (greenville, sc)
+st. mary catholic school
+st. mary's academy (englewood, co)
+st. paul the apostle catholic school (spartanburg, sc)
+st. vincent–st. mary high school
+stevenson school (pebble beach campus)
+stevenson school (upper division)
+summit academy high school
+surval montreux
+swiss international school in qatar (sisq)
+tabernacle christian school (greenville, sc)
+tennessee state university
+the advent school
+the altamont school
+the blake school (upper school)
+the british school al khubairat (bsak)
+the british school in the netherlands (bsn) - senior school leidschendam
+the british school in the netherlands (senior school leidschenveen)
+the chapman school
+the community school (sun valley, idaho)
+the ensworth school
+the ensworth school (high school)
+the graham school
+the harpeth hall school
+the haynsworth school
+the international school of azerbaijan (tisa)
+the international school of choueifat – khalifa city
+the international school of indiana
+the lakeside school
+the roeper school (upper school)
+the wellington school
+the westminster school at oaklawn
+traders point christian academy
+tree of life christian schools
+tri-county technical college
+trinity christian school (monterey)
+twin cities academy
+university high school of indiana
+university of california, santa cruz (ucsc)
+university of chicago (chicago, il)
+university of colorado boulder
+university of colorado denver
+university of denver
+university of illinois chicago (chicago, il)
+university of south carolina upstate
+university of south carolina upstate (spartanburg, sc)
+university of south carolina upstate (usc upstate)
+university of utah
+university school (hunting valley campus)
+upstate montessori academy
+utah military academy - camp williams campus
+utah valley university (uvu)
+valor christian high school
+valor collegiate academies (valor flagship academy / valor collegiate high school)
+vanderbilt university
+vanderbilt university (nashville, tn)
+virginia international private school (vips)
+waldorfschoul lëtzebuerg – lycée (upper secondary)
+waldorfschoul lëtzebuerg – secondaire inférieur (lower secondary)
+walsh jesuit high school
+waterford school (upper school)
+western reserve academy
+westminster school at oak mountain
+westminster university (salt lake city)
+winter sports school
+wofford college
+wofford college (spartanburg, sc)
+wood river christian school (hailey, idaho)
+woodlands academy of the sacred heart
+worthington christian high school
+xavier charter school (twin falls, idaho)
+yeshiva high school of minnesota
+york school
+zionsville christian academy
+zirve lyceum (zirvə liseyi, baku)
+école bilingue de lausanne (ebl)
+école française de bakou (french school of baku)
+école internationale anne beffort (mersch) – secondary
+école internationale edward steichen (clervaux) – secondary
+école internationale gaston thorn (luxembourg) – secondary
+école lemania (lausanne)
+école moser (nyon)
+école nouvelle de la suisse romande (ensr) (lausanne)
+école privée marie consolatrice (luxembourg) – enseignement secondaire
+école rudolf steiner de lausanne

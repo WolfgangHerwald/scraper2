@@ -1,0 +1,9 @@
+# Web scraping
+requests
+beautifulsoup4
+
+# Excel export
+openpyxl
+
+# Environment variables
+python-dotenv

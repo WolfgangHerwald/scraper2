@@ -1,0 +1,126 @@
+{
+  "name": "Example Scraping Job",
+  "description": "Multi-region K-12 and International schools scraping",
+
+  "defaults": {
+    "service_tier": "flex",
+    "model_query_gen": "gpt-5.2",
+    "model_relevance": "gpt-5.1",
+    "model_extraction": "gpt-5-mini"
+  },
+
+  "jobs": [
+    {
+      "name": "florida_k12",
+      "type": "k12",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Miami, FL",
+          "seed_terms": ["public high school", "AP program", "STEM"],
+          "num_schools": 15
+        },
+        {
+          "location": "Tampa, FL",
+          "seed_terms": ["magnet school", "IB program"],
+          "num_schools": 12
+        },
+        {
+          "location": "Orlando, FL",
+          "seed_terms": ["charter school", "STEM academy"],
+          "num_schools": 10
+        }
+      ],
+      "default_seed_terms": ["high school", "STEM program", "AP courses"],
+      "default_num_schools": 10,
+      "service_tier": "flex"
+    },
+
+    {
+      "name": "middle_east_intl",
+      "type": "international",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Dubai, UAE",
+          "seed_terms": ["American school", "British curriculum", "IB programme"],
+          "num_schools": 12
+        },
+        {
+          "location": "Abu Dhabi, UAE",
+          "seed_terms": ["international school", "American curriculum"],
+          "num_schools": 8
+        },
+        {
+          "location": "Riyadh, Saudi Arabia",
+          "num_schools": 10
+        }
+      ],
+      "default_seed_terms": ["international school", "American school", "British school"],
+      "model_query_gen": "gpt-4o-mini"
+    },
+
+    {
+      "name": "boston_colleges",
+      "type": "college",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Boston, MA",
+          "seed_terms": ["data science", "statistics", "AI", "machine learning"],
+          "num_schools": 10
+        },
+        {
+          "location": "Cambridge, MA",
+          "seed_terms": ["data science", "computer science", "AI"],
+          "num_schools": 5
+        }
+      ],
+      "default_seed_terms": ["data science", "statistics", "computer science"],
+      "default_num_schools": 8
+    },
+
+    {
+      "name": "colorado_tutors",
+      "type": "tutor",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Denver, CO",
+          "seed_terms": ["math tutor", "SAT prep", "ACT prep"],
+          "num_queries": 12
+        },
+        {
+          "location": "Boulder, CO",
+          "seed_terms": ["physics tutor", "calculus tutor"],
+          "num_queries": 10
+        },
+        {
+          "location": "Colorado Springs, CO",
+          "num_queries": 8
+        }
+      ],
+      "default_seed_terms": ["math tutor", "physics tutor", "SAT prep"],
+      "default_num_queries": 10
+    },
+
+    {
+      "name": "texas_coops",
+      "type": "coop",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Austin, TX"
+        },
+        {
+          "location": "Houston, TX"
+        },
+        {
+          "location": "Dallas, TX"
+        }
+      ],
+      "default_seed_terms": ["homeschool co-op", "homeschool tutorial", "learning center"],
+      "default_num_queries": 10
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "Test Outreach Scraping",
+  "description": "Minimal test run: Local K-12 + International schools. Validate query generation, relevance scoring, and contact extraction.",
+
+  "defaults": {
+    "service_tier": "flex",
+    "model_query_gen": "gpt-5.2",
+    "model_relevance": "gpt-5.1",
+    "model_extraction": "gpt-5-mini",
+    "results_per_query_targeted": 10,
+    "results_per_query_discovery": 20
+  },
+
+  "jobs": [
+    {
+      "name": "test_upstate_sc_k12",
+      "type": "k12",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Greenville, SC",
+          "seed_terms": [
+            "staff directory",
+            "faculty directory",
+            "math department",
+            "science department",
+            "contact"
+          ],
+          "num_schools": 5
+        },
+        {
+          "location": "Spartanburg, SC",
+          "seed_terms": [
+            "staff directory",
+            "faculty",
+            "math department",
+            "contact"
+          ],
+          "num_schools": 4
+        }
+      ],
+      "default_seed_terms": [
+        "staff directory",
+        "faculty directory",
+        "math department",
+        "science department",
+        "contact"
+      ],
+      "default_num_schools": 5,
+      "service_tier": "flex"
+    },
+
+    {
+      "name": "test_international_schools",
+      "type": "international",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "The Hague, Netherlands",
+          "seed_terms": [
+            "international school staff directory",
+            "faculty directory",
+            "IB coordinator",
+            "contact"
+          ],
+          "num_schools": 4
+        },
+        {
+          "location": "Abu Dhabi, UAE",
+          "seed_terms": [
+            "international school staff directory",
+            "faculty directory",
+            "IB coordinator",
+            "contact"
+          ],
+          "num_schools": 4
+        }
+      ],
+      "default_seed_terms": [
+        "international school staff directory",
+        "faculty directory",
+        "IB coordinator",
+        "contact"
+      ],
+      "default_num_schools": 4,
+      "model_query_gen": "gpt-5.2",
+      "service_tier": "flex"
+    }
+  ]
+}
