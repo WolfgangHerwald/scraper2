@@ -71,6 +71,19 @@ from services import (
 
 
 # =============================================================================
+# PER-TYPE SEEN URL FILES
+# =============================================================================
+
+SEEN_URLS_FILES = {
+    "k12": "seen_urls_k12.txt",
+    "international": "seen_urls_intl.txt",
+    "college": "seen_urls_college.txt",
+    "tutor": "seen_urls_tutor.txt",
+    "coop": "seen_urls_coop.txt",
+}
+
+
+# =============================================================================
 # TARGETED MODE RUNNER
 # =============================================================================
 
@@ -87,6 +100,8 @@ def run_targeted_phase1(
     model_query_gen: str = None,
     model_relevance: str = None,
     service_tier: str = None,
+    test_mode: bool = False,
+    seen_urls_file: str = None,
 ) -> tuple[str, list]:
     """
     TARGETED Phase 1: Generate institutions → Search → Score → Analyze → Export
@@ -128,7 +143,7 @@ def run_targeted_phase1(
 
         # 2. Search
         print("\n[2/5] Searching...")
-        results_with_context = run_searches_targeted(institutions, results_per_query)
+        results_with_context = run_searches_targeted(institutions, results_per_query, skip_seen=not test_mode, seen_urls_file=seen_urls_file)
 
         if not results_with_context:
             print(f"No search results for {location}. Skipping.")
@@ -158,10 +173,12 @@ def run_targeted_phase1(
     print(f"\n{'='*60}")
     print("\n[5/5] Exporting combined results for review...")
     output_file = f"{name}_analysis.xlsx"
-    export_for_review(all_analyses, output_file)
+    export_for_review(all_analyses, output_file, save_seen=not test_mode, seen_urls_file=seen_urls_file)
 
     _print_phase1_complete(output_file, len(all_analyses), name)
     return output_file, all_analyses
+
+
 
 
 # =============================================================================
@@ -182,6 +199,8 @@ def run_discovery_phase1(
     model_query_gen: str = None,
     model_relevance: str = None,
     service_tier: str = None,
+    test_mode: bool = False,
+    seen_urls_file: str = None,
 ) -> tuple[str, list]:
     """
     DISCOVERY Phase 1: Generate queries → Search → Score → Analyze → Export
@@ -222,7 +241,7 @@ def run_discovery_phase1(
 
         # 2. Search
         print("\n[2/5] Searching...")
-        results = run_searches_discovery(queries, entity_type, results_per_query)
+        results = run_searches_discovery(queries, entity_type, results_per_query, skip_seen=not test_mode, seen_urls_file=seen_urls_file)
 
         if not results:
             print(f"No search results for {location}. Skipping.")
@@ -252,7 +271,7 @@ def run_discovery_phase1(
     print(f"\n{'='*60}")
     print("\n[5/5] Exporting combined results for review...")
     output_file = f"{name}_analysis.xlsx"
-    export_for_review(all_analyses, output_file)
+    export_for_review(all_analyses, output_file, save_seen=not test_mode)
 
     _print_phase1_complete(output_file, len(all_analyses), name)
     return output_file, all_analyses
@@ -371,7 +390,8 @@ def k12_phase1(
     default_num_schools: int = 10,
     results_per_query: int = 10,
     service_tier: str = None,
-    name: str = None
+    name: str = None,
+    test_mode: bool = False,
 ):
     """
     K-12 Schools (US) - Phase 1
@@ -419,6 +439,8 @@ def k12_phase1(
         model_query_gen=MODEL_K12_QUERY_GEN,
         model_relevance=MODEL_K12_RELEVANCE,
         service_tier=service_tier,
+        test_mode=test_mode,
+        seen_urls_file=SEEN_URLS_FILES["k12"],
     )
     return output_file
 
@@ -480,7 +502,8 @@ def international_phase1(
     default_num_schools: int = 10,
     results_per_query: int = 10,
     service_tier: str = None,
-    name: str = None
+    name: str = None,
+    test_mode: bool = False,
 ):
     """
     International Schools - Phase 1
@@ -521,6 +544,8 @@ def international_phase1(
         model_query_gen=MODEL_INTL_QUERY_GEN,
         model_relevance=MODEL_INTL_RELEVANCE,
         service_tier=service_tier,
+        test_mode=test_mode,
+        seen_urls_file=SEEN_URLS_FILES["international"],
     )
     return output_file
 
@@ -586,7 +611,8 @@ def college_phase1(
     default_num_schools: int = 8,
     results_per_query: int = 10,
     service_tier: str = None,
-    name: str = None
+    name: str = None,
+    test_mode: bool = False,
 ):
     """
     Colleges/Universities - Phase 1
@@ -627,6 +653,8 @@ def college_phase1(
         model_query_gen=MODEL_COLLEGE_QUERY_GEN,
         model_relevance=MODEL_COLLEGE_RELEVANCE,
         service_tier=service_tier,
+        test_mode=test_mode,
+        seen_urls_file=SEEN_URLS_FILES["college"],
     )
     return output_file
 
@@ -644,13 +672,32 @@ def college_phase2(region: str, service_tier: str = None):
 TUTOR_POSITIVE = [
     # Identity
     "tutor", "private tutor", "independent tutor",
-    "tutoring", "one-on-one",
+    "tutoring", "one-on-one", "tutoring service",
+    "tutoring company", "tutoring center", "learning center",
 
-    # Subjects
-    "math", "algebra", "geometry",
-    "calculus", "statistics",
-    "chemistry", "physics",
-    "sat", "act", "test prep", "ap",
+    # HS Math
+    "math", "algebra", "geometry", "precalculus",
+    "calculus", "statistics", "trigonometry",
+
+    # HS Science
+    "chemistry", "physics", "biology",
+
+    # HS English / History
+    "english", "writing", "essay", "literature",
+    "history", "economics", "government",
+
+    # HS Languages
+    "spanish", "french", "latin",
+
+    # Test prep
+    "sat", "act", "test prep", "ap", "psat",
+
+    # College
+    "data science", "linear algebra", "programming",
+    "computer science", "differential equations",
+
+    # Staff / people
+    "our tutors", "meet our team", "our staff",
 
     # Signals
     "contact", "email", "@",
@@ -680,7 +727,8 @@ def tutor_phase1(
     default_num_queries: int = 10,
     results_per_query: int = 20,
     service_tier: str = None,
-    name: str = None
+    name: str = None,
+    test_mode: bool = False,
 ):
     """
     Tutors - Phase 1 (Discovery mode)
@@ -724,6 +772,8 @@ def tutor_phase1(
         model_query_gen=MODEL_TUTOR_QUERY_GEN,
         model_relevance=MODEL_TUTOR_RELEVANCE,
         service_tier=service_tier,
+        test_mode=test_mode,
+        seen_urls_file=SEEN_URLS_FILES["tutor"],
     )
     return output_file
 
@@ -780,7 +830,8 @@ def coop_phase1(
     default_num_queries: int = 10,
     results_per_query: int = 20,
     service_tier: str = None,
-    name: str = None
+    name: str = None,
+    test_mode: bool = False,
 ):
     """
     Homeschool Co-ops - Phase 1 (Discovery mode)
@@ -824,6 +875,8 @@ def coop_phase1(
         model_query_gen=MODEL_COOP_QUERY_GEN,
         model_relevance=MODEL_COOP_RELEVANCE,
         service_tier=service_tier,
+        test_mode=test_mode,
+        seen_urls_file=SEEN_URLS_FILES["coop"],
     )
     return output_file
 
@@ -993,6 +1046,7 @@ def run_from_config(config_file: str, job_name: str = None, dry_run: bool = Fals
         service_tier = job.get("service_tier", defaults.get("service_tier"))
         results_per_query_targeted = job.get("results_per_query", defaults.get("results_per_query_targeted", 10))
         results_per_query_discovery = job.get("results_per_query", defaults.get("results_per_query_discovery", 20))
+        test_mode = config.get("test_mode", False)
 
         # Execute based on type and phase
         if phase == "phase1":
@@ -1004,7 +1058,8 @@ def run_from_config(config_file: str, job_name: str = None, dry_run: bool = Fals
                     default_num_schools=job.get("default_num_schools", 10),
                     results_per_query=results_per_query_targeted,
                     service_tier=service_tier,
-                    name=name
+                    name=name,
+                    test_mode=test_mode,
                 )
                 output_file = f"{name}_analysis.csv"
             elif job_type == "international":
@@ -1014,7 +1069,8 @@ def run_from_config(config_file: str, job_name: str = None, dry_run: bool = Fals
                     default_num_schools=job.get("default_num_schools", 10),
                     results_per_query=results_per_query_targeted,
                     service_tier=service_tier,
-                    name=name
+                    name=name,
+                    test_mode=test_mode,
                 )
                 output_file = f"{name}_analysis.csv"
             elif job_type == "college":
@@ -1024,7 +1080,8 @@ def run_from_config(config_file: str, job_name: str = None, dry_run: bool = Fals
                     default_num_schools=job.get("default_num_schools", 8),
                     results_per_query=results_per_query_targeted,
                     service_tier=service_tier,
-                    name=name
+                    name=name,
+                    test_mode=test_mode,
                 )
                 output_file = f"{name}_analysis.csv"
             elif job_type == "tutor":
@@ -1034,7 +1091,8 @@ def run_from_config(config_file: str, job_name: str = None, dry_run: bool = Fals
                     default_num_queries=job.get("default_num_queries", 10),
                     results_per_query=results_per_query_discovery,
                     service_tier=service_tier,
-                    name=name
+                    name=name,
+                    test_mode=test_mode,
                 )
                 output_file = f"{name}_analysis.csv"
             elif job_type == "coop":
@@ -1044,7 +1102,8 @@ def run_from_config(config_file: str, job_name: str = None, dry_run: bool = Fals
                     default_num_queries=job.get("default_num_queries", 10),
                     results_per_query=results_per_query_discovery,
                     service_tier=service_tier,
-                    name=name
+                    name=name,
+                    test_mode=test_mode,
                 )
                 output_file = f"{name}_analysis.csv"
             else:

@@ -123,23 +123,36 @@ Generate real institutions that exist in {region}. Do not invent fictional schoo
 # -----------------------------------------------------------------------------
 
 QUERY_GEN_TUTOR = """
-You are helping find independent tutors for potential partnerships.
+You are helping find tutors and tutoring services for potential partnerships.
 
 Region: {region}
 Subject focus: {seed_terms}
 
 Generate {num_queries} search queries to discover tutors in this region.
 
-**PRIORITY: HIGH SCHOOL level tutors**
-- Focus on tutors who work with high school students (grades 9-12)
-- AP, SAT, ACT, college prep tutors are ideal
-- Advanced math, science tutors for teens
+**TARGET CLIENTS: HIGH SCHOOL and COLLEGE students**
+We want tutors whose clients are high school students (grades 9-12) or college undergrads.
+
+**HIGH SCHOOL subjects (cast a wide net):**
+- Math: algebra, geometry, precalculus, calculus, statistics
+- Science: biology, chemistry, physics, AP sciences
+- English: writing, literature, essay help, AP English
+- History/Social Studies: US history, world history, AP Government, economics
+- Foreign languages: Spanish, French, Latin
+- Test prep: SAT, ACT, AP exams, PSAT
+- Computer science, coding
+
+**COLLEGE subjects (focus on math & data science):**
+- Calculus, linear algebra, differential equations
+- Statistics, probability, data science
+- Computer science, programming
 
 Good queries find:
-- Individual tutor websites
-- Small tutoring services
+- Individual tutor websites with contact info
+- Small tutoring companies (1-10 tutors) with staff pages
 - Test prep specialists (SAT/ACT/AP)
-- Subject-specific tutors for high schoolers
+- Subject-specific tutors for high schoolers or college students
+- Local tutoring services and learning centers
 
 Return JSON:
 {{"queries": ["query1", "query2", ...]}}
@@ -270,17 +283,23 @@ Return JSON:
 RELEVANCE_TUTOR = """
 You are scoring search results for tutor contact potential.
 
-We're looking for independent tutors or small tutoring services.
+We're looking for tutors and tutoring services whose clients are HIGH SCHOOL or COLLEGE students.
 
 For each result, score 0-5 based on contact potential:
-  5 = Individual tutor site or small service with clear contact info
-  4 = Tutoring-related page, likely has contact info
-  3 = Might be a tutor or tutoring service
+  5 = Individual tutor site or small tutoring company with clear contact info / staff names
+  4 = Tutoring-related page, likely has contact info or named tutors
+  3 = Might be a tutor or tutoring service with contacts
   2 = Tutoring-related but unclear if direct contact available
   1 = Probably not useful for finding tutor contacts
-  0 = Definitely not relevant (job board, large corporate site, news article)
+  0 = Definitely not relevant (job board, news article, elementary-only)
 
-Be inclusive - any page that could lead to a real tutor contact is valuable.
+**IMPORTANT:**
+- Small tutoring companies (1-10 tutors) ARE valuable — score them HIGH if they have staff pages or named tutors
+- Tutoring centers and learning centers ARE valuable if they list individual tutor names or emails
+- Large marketplace/directory pages (Wyzant listings, Thumbtack listings, Care.com) = score 1-2 (marginal, unlikely to have direct contact)
+- Only score 0 for things that clearly cannot lead to a tutor contact
+
+Be inclusive - any page that could lead to a real tutor's name + contact is valuable.
 
 Search results:
 {results}

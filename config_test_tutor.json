@@ -1,0 +1,102 @@
+{
+  "name": "Test Tutor Outreach",
+  "description": "Test run: Tutor discovery across Upstate SC + national enclaves. Broad subject coverage for HS + college math/data science.",
+  "test_mode": true,
+
+  "defaults": {
+    "service_tier": "flex",
+    "model_query_gen": "gpt-5.2",
+    "model_relevance": "gpt-5.1",
+    "model_extraction": "gpt-5-mini",
+    "results_per_query_discovery": 20
+  },
+
+  "jobs": [
+    {
+      "name": "test_tutors",
+      "type": "tutor",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Greenville, SC",
+          "seed_terms": [
+            "high school tutor", "SAT ACT test prep",
+            "math tutor algebra calculus", "science tutor chemistry physics biology",
+            "English writing essay tutor", "Spanish French tutor",
+            "AP tutor", "college math statistics data science tutor",
+            "tutoring company", "learning center"
+          ],
+          "num_queries": 8
+        },
+        {
+          "location": "Brentwood, TN",
+          "seed_terms": [
+            "high school tutor", "SAT ACT test prep",
+            "math tutor calculus statistics", "science tutor chemistry physics",
+            "English writing tutor", "AP tutor",
+            "college math data science tutor", "tutoring service"
+          ],
+          "num_queries": 8
+        },
+        {
+          "location": "Franklin, TN",
+          "seed_terms": [
+            "high school tutor", "SAT ACT prep",
+            "math tutor algebra geometry precalculus", "science tutor biology chemistry physics",
+            "English history tutor", "AP tutor",
+            "college statistics calculus tutor", "tutoring company"
+          ],
+          "num_queries": 8
+        },
+        {
+          "location": "Lake Forest, IL",
+          "seed_terms": [
+            "high school tutor", "SAT ACT test prep",
+            "math tutor calculus statistics", "science tutor chemistry physics",
+            "English writing essay tutor", "AP tutor",
+            "college math data science tutor", "tutoring service learning center"
+          ],
+          "num_queries": 8
+        },
+        {
+          "location": "Park City, UT",
+          "seed_terms": [
+            "high school tutor", "SAT ACT prep",
+            "math tutor algebra calculus", "science tutor physics chemistry",
+            "English writing tutor", "AP tutor",
+            "college math statistics tutor", "tutoring company"
+          ],
+          "num_queries": 6
+        },
+        {
+          "location": "Cherry Hills Village, CO",
+          "seed_terms": [
+            "high school tutor", "SAT ACT test prep",
+            "math tutor calculus statistics", "science tutor chemistry physics biology",
+            "English writing essay tutor", "AP tutor",
+            "college data science statistics tutor", "tutoring service"
+          ],
+          "num_queries": 8
+        },
+        {
+          "location": "Carmel, IN",
+          "seed_terms": [
+            "high school tutor", "SAT ACT prep",
+            "math tutor algebra geometry calculus", "science tutor chemistry physics",
+            "English history economics tutor", "AP tutor",
+            "college math statistics tutor", "tutoring company learning center"
+          ],
+          "num_queries": 6
+        }
+      ],
+      "default_seed_terms": [
+        "high school tutor", "SAT ACT test prep",
+        "math tutor algebra calculus statistics", "science tutor chemistry physics biology",
+        "English writing essay tutor", "Spanish French language tutor",
+        "AP tutor", "college math data science statistics tutor",
+        "tutoring company", "learning center"
+      ],
+      "default_num_queries": 8
+    }
+  ]
+}

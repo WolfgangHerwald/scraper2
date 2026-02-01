@@ -1,0 +1,100 @@
+{
+  "name": "Tutor Outreach",
+  "description": "Comprehensive Tutor Discovery: HS/College Math & Science + Referral Partners (English/Test Prep)",
+  "test_mode": false,
+
+  "defaults": {
+    "service_tier": "flex",
+    "model_query_gen": "gpt-5.2",
+    "model_relevance": "gpt-5.1",
+    "model_extraction": "gpt-5-mini",
+    "results_per_query_discovery": 100
+  },
+
+  "jobs": [
+    {
+      "name": "tutor_outreach",
+      "type": "tutor",
+      "phase": "phase1",
+      "regions": [
+        {
+          "location": "Greenville, SC",
+          "seed_terms": [
+            "Augusta Road Greenville private tutor", "North Main Greenville math tutor", "Pelham Road chemistry tutor",
+            "Greenville AP Calculus private instructor", "Organic Chemistry tutor Greenville SC",
+            "high school English tutor Greenville", "SAT Reading test prep Greenville",
+            "college essay writing coach Greenville", "Furman University math tutor",
+            "Clemson University data science tutor", "Bob Jones University statistics tutor",
+            "independent high school tutor Greenville", "academic coaching Upstate SC"
+          ],
+          "num_queries": 15
+        },
+        {
+          "location": "Brentwood, TN",
+          "seed_terms": [
+            "Brentwood TN private math tutor", "Calculus and Statistics tutor Brentwood",
+            "AP Science and Chemistry tutor", "high school literature tutor Brentwood",
+            "SAT ACT English reading prep TN", "college data science tutor Nashville",
+            "private humanities tutor", "Vanderbilt University student tutor math"
+          ],
+          "num_queries": 10
+        },
+        {
+          "location": "Franklin, TN",
+          "seed_terms": [
+            "Franklin TN math tutor algebra geometry", "Chemistry and Physics tutor Franklin",
+            "Westhaven Franklin private tutor", "college prep Franklin TN English writing",
+            "ACT reading tutor Franklin", "statistics and probability tutor Franklin",
+            "educational consultant Franklin TN", "high school history tutor"
+          ],
+          "num_queries": 10
+        },
+        {
+          "location": "Lake Forest, IL",
+          "seed_terms": [
+            "North Shore Chicago math tutor", "Lake Forest private chemistry tutor",
+            "AP Calculus and Statistics Lake Forest", "English and writing tutor Lake Forest",
+            "SAT ACT English prep North Shore", "Northwestern University data science tutor",
+            "college level mathematics instructor Chicago", "private academic mentor IL"
+          ],
+          "num_queries": 10
+        },
+        {
+          "location": "Park City, UT",
+          "seed_terms": [
+            "Park City private math tutor", "advanced chemistry tutor Utah",
+            "college application essay coach Park City", "SAT ACT reading test prep UT",
+            "University of Utah data science tutor", "resort area private tutoring"
+          ],
+          "num_queries": 8
+        },
+        {
+          "location": "Cherry Hills Village, CO",
+          "seed_terms": [
+            "Cherry Hills math tutor calculus", "Denver chemistry tutor",
+            "high school English literature tutor Denver", "SAT ACT verbal prep Colorado",
+            "college statistics and data science tutor CO", "University of Denver math tutor",
+            "private academic coach Cherry Hills"
+          ],
+          "num_queries": 10
+        },
+        {
+          "location": "Carmel, IN",
+          "seed_terms": [
+            "Carmel IN math tutor calculus", "Chemistry and Biology tutor Carmel",
+            "English writing and history tutor Carmel", "SAT ACT reading prep Indiana",
+            "college data science tutor Indianapolis", "private tutor Hamilton County IN"
+          ],
+          "num_queries": 8
+        }
+      ],
+      "default_seed_terms": [
+        "private math tutor calculus statistics", "chemistry physics tutor high school",
+        "AP exam prep tutor STEM", "college level data science tutor",
+        "high school English writing tutor", "SAT ACT reading and verbal tutor",
+        "private educational consultant", "academic referral network tutor"
+      ],
+      "default_num_queries": 10
+    }
+  ]
+}

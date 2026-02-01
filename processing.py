@@ -84,6 +84,8 @@ def extract_phones(text: str) -> list[str]:
     phones = []
     for pattern in patterns:
         phones.extend(re.findall(pattern, text))
+    # Clean up: collapse whitespace (regex can capture newlines via \s)
+    phones = [re.sub(r'\s+', ' ', p).strip() for p in phones]
     return list(set(phones))
 
 
@@ -297,18 +299,24 @@ def export_analysis_to_csv(analyses: list[PageAnalysis], filename: str):
         "snippet",
     ]
     
+    def clean(val):
+        """Remove newlines/carriage returns from string fields."""
+        if isinstance(val, str):
+            return val.replace('\r', '').replace('\n', ' ').strip()
+        return val
+
     with open(filename, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        
+
         for a in analyses:
             writer.writerow({
                 "url": a.url,
-                "title": (a.title or "")[:100],
+                "title": clean((a.title or "")[:100]),
                 "region": a.region,
                 "school": a.school,
                 "school_type": a.school_type,
-                "search_context": a.search_context,
+                "search_context": clean(a.search_context),
                 "relevancy_score": a.relevancy_score,
                 "email_count": a.email_count,
                 "phone_count": a.phone_count,
@@ -316,11 +324,11 @@ def export_analysis_to_csv(analyses: list[PageAnalysis], filename: str):
                 "negative_kw_count": a.negative_keyword_count,
                 "indicator_count": a.indicator_count,
                 "emails": "; ".join(a.emails_found[:5]),
-                "phones": "; ".join(a.phones_found[:3]),
+                "phones": clean("; ".join(a.phones_found[:3])),
                 "positive_keywords": "; ".join(a.positive_keywords_found),
                 "negative_keywords": "; ".join(a.negative_keywords_found),
                 "contact_indicators": "; ".join(a.contact_indicators[:5]),
-                "snippet": (a.search_snippet or "")[:200],
+                "snippet": clean((a.search_snippet or "")[:200]),
             })
     
     print(f"Exported {len(analyses)} page analyses to {filename}")

@@ -131,6 +131,7 @@ def run_searches_targeted(
     results_per_query: int = 10,
     exclude_patterns: list[str] = None,
     skip_seen: bool = True,
+    seen_urls_file: str = None,
 ) -> list[tuple[SearchResult, dict]]:
     """
     TARGETED MODE: Run searches for each institution.
@@ -142,7 +143,7 @@ def run_searches_targeted(
         exclude_patterns = ["linkedin", "facebook", "indeed", "glassdoor", ".pdf", "youtube"]
 
     # Load already-seen URLs and schools
-    seen_urls = load_seen_urls() if skip_seen else set()
+    seen_urls = load_seen_urls(seen_urls_file) if skip_seen else set()
     seen_schools = load_seen_schools() if skip_seen else set()
 
     all_results = []
@@ -206,6 +207,7 @@ def run_searches_discovery(
     results_per_query: int = 10,
     exclude_patterns: list[str] = None,
     skip_seen: bool = True,
+    seen_urls_file: str = None,
 ) -> list[tuple[SearchResult, dict]]:
     """
     DISCOVERY MODE: Run searches, combine, dedupe.
@@ -217,7 +219,7 @@ def run_searches_discovery(
         exclude_patterns = ["linkedin", "facebook", "indeed", "glassdoor", ".pdf", "youtube"]
 
     # Load already-seen URLs
-    seen_urls = load_seen_urls() if skip_seen else set()
+    seen_urls = load_seen_urls(seen_urls_file) if skip_seen else set()
 
     all_results = []
     skipped_seen = 0
@@ -479,7 +481,7 @@ def scrape_and_analyze(
 # EXPORT FOR HUMAN REVIEW (sorted by signals)
 # -----------------------------------------------------------------------------
 
-def export_for_review(analyses: list[PageAnalysis], filename: str, save_seen: bool = True):
+def export_for_review(analyses: list[PageAnalysis], filename: str, save_seen: bool = True, seen_urls_file: str = None):
     """
     Export to Excel/CSV, sorted by signal strength for easy human review.
 
@@ -518,7 +520,7 @@ def export_for_review(analyses: list[PageAnalysis], filename: str, save_seen: bo
     # Save URLs as seen to prevent reprocessing in future runs
     if save_seen:
         urls = [a.url for a in analyses]
-        add_seen_urls(urls)
+        add_seen_urls(urls, seen_urls_file)
 
 
 # -----------------------------------------------------------------------------
